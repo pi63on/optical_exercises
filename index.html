@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>webtries</title>
+    <link href="style.css" rel="stylesheet" />
+    <script>
+        var myVideoIndex = 0;
+    </script>
+    <script>
+        var newWindow = null;
+        function openWindow(contentURL, windowName, windowWidth, windowHeight) {
+            widthHeight = 'height=' + windowHeight + ',scrollbars' + ',width=' + windowWidth;
+            newWindow = window.open(contentURL, windowName, widthHeight, 'left=500', 'top=1000', 'location=no'
+            );
+            newWindow.focus()
+        }
+    </script>
+    <script>
+        function openCenteredPopup(url, width, height, windowName = "customPopup") {
+            // Calculate left and top positions to center the popup
+            const left = - screen.availWidth;
+            const top = (screen.availHeight - height) / 2;
+
+            // Define popup features (comma-separated, no spaces!)
+            const features = [
+                `width=${width}`,
+                `height=${height}`,
+                `left=${left}`,
+                `top=${top}`,
+                "toolbar=no", // Hide toolbar
+                "location=no", // Hide address bar
+                "status=no", // Hide status bar
+                "menubar=no", // Hide menu bar
+                "scrollbars=yes", // Show scrollbars if needed
+                "resizable=yes" // Allow resizing
+            ].join(",");
+
+            // Open the popup
+            return window.open(url, windowName, features);
+        }
+    </script>
+
+    <script language="JavaScript1.2">
+        /* Highlight Image Script II- Dynamic Drive (www.dynamicdrive.com) */
+        function borderit(which, color) {//if IE 4+ or NS 6+ 
+            if (document.all || document.getElementById) { which.style.borderColor = color }
+        }
+    </script>
+
+    <script>
+
+        let myList = [
+            'double_shadow',
+            'europenzia_zrkadlo',
+            'cubus',
+            'top_lease',
+            'wiese receiving',
+            'wiese sending'
+        ];
+        function changeVid() {
+            let myVideo = document.getElementById(myVideo);
+            myVideoIndex = (myVideoIndex + 1) % myList.length;
+            let myString = 'videos/' + myList[myVideoIndex] + '.mp4';
+            myVideo.src = myString;
+            console.log(myVideoIndex);
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Make sure you put this AFTER Leaflet's CSS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/addons/p5.sound.min.js"></script>
+
+</head>
+
+<body>
+    <!-- <img class='coverIm' src="images/chill.webp" style="width: 400px;"> -->
+    <!-- <a id="marketa" href="javascript:openCenteredPopup('videopage.html',500,400,'myNewWindow')">
+        <div id="marketa">
+            <h3 id="imageText">dvojtieň</h3>
+            
+        </div>
+    </a> -->
+
+
+    <div id="map"></div>
+    <div id="p5-layer"></div>
+
+    <img id="borderimage" class="classIm" src="images/0.jpg">
+    <!-- <iframe id="video1" src="https://mega.nz/embed/v1oUzJJK#qfjoUSEnmIe5nkh6ZmeWve41tA4v7SjCXIb_RTtuBec" allow="autoplay"></iframe> -->
+    <!-- <iframe id="video2" src="https://mega.nz/embed/b5RT2YzL#s9psvJI_HaQT2xAALf_0TkMD__xHN9rCoNu1DShDvsA" allow="autoplay"></iframe> -->
+    <iframe id='video1'
+        src="https://www.youtube.com/embed/GeHHL8wMJD0?si=rwuUIgPrxs_yb-hg?Version=3&amp;controls=0&autoplay=1&mute=1&loop=1"
+        title="YouTube video player" frameborder="0"
+        allow="accelerometer; loop; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+    </iframe>
+    <iframe id='video2'
+        src="https://www.youtube.com/embed/Twq_GT2JSF0?si=tdEwbPZZsfb_AuMR?Version=3&amp;controls=0&autoplay=1&mute=1&loop=1"
+        title="YouTube video player" frameborder="0"
+        allow="accelerometer; loop; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+    <!-- <script src="script.js"></script> -->
+    <script src="mover.js"></script>
+    <script src="sketch.js"></script>
+
+</body>
+
+</html>

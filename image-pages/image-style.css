@@ -1,0 +1,29 @@
+html, body {
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    width: 1050px;
+    height: 1680px;
+    background-color: white;
+}
+
+.click-vid{
+    width: 100%;
+    margin-top: 20%;
+    margin-bottom: auto;
+    /* height: 50%; */
+    /* margin-left: 25%; */
+}
+
+.pageimage{
+    /* display: block; */
+    margin: auto;
+    width: 100%;
+}
+
+/* .container{
+    display: flex;
+    justify-content: center;
+    align-items: center;    
+    height: 600px;
+} */
