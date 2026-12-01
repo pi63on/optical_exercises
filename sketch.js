@@ -306,6 +306,33 @@ function mouseWheel(event) {
   return false
 }
 
+function keyPressed() {
+  lastInteraction = frameCount;
+  // leafletMap.setView([place[1], place[2]]);
+  if (key == "ArrowUp") {
+    currentPoint = (currentPoint + 1) % locations.length;
+  } else if (key == "ArrowDown" && (currentPoint != 0)) {
+    currentPoint = (currentPoint - 1) % locations.length;
+  } else if (key == "ArrowDown" && (currentPoint == 0)) {
+    currentPoint = locations.length - 1;
+  }
+  let place = locations[currentPoint];
+  let myAdder = currentPoint;
+
+  // change up image
+  document.getElementById('borderimage').src = 'images/' + myAdder + '.jpg';
+  // document.getElementById('imageText').innerHTML = locations[myAdder][0];
+  // change up video
+  document.getElementById('video1').src = video1_srcs[myAdder]  ;
+  document.getElementById('video2').src = video2_srcs[myAdder]  ;
+  // openCenteredPopup('video-pages/' + myAdder + '.html', 500, 500, 'myNewWindow', myAdder);
+  // openCenteredPopup('image-pages/' + myAdder + '.html', 500, 400, 'myImageWindow', myAdder);  
+
+  leafletMap.flyTo([place[1], place[2]]);
+  // leafletMap.panTo([place[1], place[2]]);
+  return false
+}
+
 // function doubleClicked() {
 //   requestPointerLock();
 //   pointerFlag = true;
